@@ -1,13 +1,16 @@
 package src;
 
 import java.util.Arrays;
-import java.util.TreeMap;
+import java.util.Comparator;
+import java.util.Scanner;
 
-public class D2 {
+public class D2 implements Runnable {
+
     public int distance(String s) {
-        int total = 0;
         String waypoints = "roygbv";
         String prev = "r";
+
+        int total = 0;
 
         for (char ch : s.toCharArray()) {
             String current = String.valueOf(ch);
@@ -27,29 +30,50 @@ public class D2 {
     }
 
     public String convertPath(String s) {
-        TreeMap<Character, Integer> map = new TreeMap<>();
-
-
-        for (char ch : s.toCharArray()) {
-            Main.addOccurences(map, ch);
+        int length = s.length();
+        Character[] chars = new Character[length];
+        for (int i = 0; i < length; i++) {
+            chars[i] = s.charAt(i);
         }
 
-        char[] red = new char[map.get('r')];
-        char[] orange = new char[map.get('o')];
-        char[] yellow = new char[map.get('y')];
-        char[] green = new char[map.get('g')];
-        char[] blue = new char[map.get('b')];
-        char[] violet = new char[map.get('v')];
+        Arrays.sort(chars, new Comparator<Character>() {
+            @Override
+            // Too wonky?
+            public int compare(Character a, Character b) {
+                if (a==b) {
+                    return 0;
+                } else if (a == 'r') {
+                    return -1;
+                } else if (a == 'v' && b != 'r') {
+                    return -1;
+                } else if (a == 'b' && b != 'r' && b != 'v') {
+                    return -1;
+                } else if (a == 'g' && b != 'r' && b != 'v' && b != 'b') {
+                    return -1;
+                } else if (a == 'y' && b != 'r' && b != 'v' && b != 'b' && b != 'g') {
+                    return -1;
+                } else if (a == 'o' && b != 'r' && b != 'v' && b != 'b' && b != 'g' && b != 'y') {
+                    return -1;
+                } else return 1;
+            }
+        });
 
-        Arrays.fill(red, 'r');
-        Arrays.fill(orange, 'o');
-        Arrays.fill(yellow, 'y');
-        Arrays.fill(green, 'g');
-        Arrays.fill(blue, 'b');
-        Arrays.fill(violet, 'v');
+        StringBuilder sb = new StringBuilder();
+        for (Character ch : chars) {
+            sb.append(ch);
+        }
 
-        String total = new String(red) + new String(violet) + new String(blue) + new String(green) + new String(yellow) + new String(orange);
-        
-        return total;
+        return sb.toString();
+    }
+
+
+    public void run(Scanner sc) {
+        // Parse input
+        String s = sc.nextLine();
+
+        D2 d2 = new D2();
+        String newString = d2.convertPath(s);
+        int result = d2.distance(newString);
+        System.out.println(result);
     }
 }

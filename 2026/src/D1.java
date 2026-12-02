@@ -2,13 +2,13 @@ package src;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map.Entry;
-import java.util.TreeMap;
+import java.util.Scanner;
 
-
-public class D1 {
-    public int multiplyID(TreeMap<Integer, Integer> map, Superlative s) {
+public class D1 implements Runnable {
+    public int multiplyID(HashMap<Integer, Integer> map, Superlative s) {
         int total = 1;
 
         List<Entry<Integer, Integer>> list = new ArrayList<>(map.entrySet());
@@ -27,5 +27,19 @@ public class D1 {
     public enum Superlative {
         LEAST,
         MOST
+    }
+
+
+    public void run(Scanner sc) {
+        // Parse input and count occurences
+        HashMap<Integer, Integer> map = new HashMap<>();
+        while (sc.hasNext()) {
+            int key = sc.nextInt();
+            map.put(key, map.getOrDefault(key, 0) + 1);
+        }
+
+        D1 d1 = new D1();
+        int result = d1.multiplyID(map, Superlative.LEAST);
+        System.out.println(result);
     }
 }
